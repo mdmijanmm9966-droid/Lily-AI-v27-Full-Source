@@ -1,0 +1,50 @@
+{
+  "id": "assistant-plus-auto",
+  "display_name": "Assistant Plus Auto Mode",
+  "version": "1.0.0",
+  "category": "android-agent",
+  "entrypoint": "SKILL.md",
+  "enabled_by_default": false,
+  "description": "Voice-first, task-based AI assistant workflow for planning, executing, monitoring and verifying multi-step tasks safely in Lily AI.",
+  "triggers": [
+    "auto mode",
+    "assistant plus",
+    "এই কাজটা করে দাও",
+    "ওয়েবসাইটে গিয়ে খোঁজো",
+    "ফাইল ডাউনলোড করো",
+    "রিপোর্ট বানাও",
+    "প্রতিদিন খবরের সারাংশ দাও",
+    "ছবি দেখে পণ্যের দাম খুঁজে দাও",
+    "background task"
+  ],
+  "runtime_capabilities": [
+    "task_planner",
+    "task_queue",
+    "persistent_task_store",
+    "permission_manager",
+    "browser_adapter",
+    "download_manager",
+    "news_provider",
+    "vision_provider",
+    "notification_manager",
+    "voice_io",
+    "result_verifier"
+  ],
+  "safety": {
+    "external_side_effects_require_explicit_approval": true,
+    "captcha_or_bot_protection_bypass": false,
+    "lock_screen_bypass": false,
+    "secret_keys_in_source": false,
+    "accessibility_requires_user_opt_in": true
+  },
+  "protected_audio_files": [
+    "AudioIO.kt",
+    "GeminiLive.kt",
+    "VoiceService.kt",
+    "Assistant.kt",
+    "BluetoothAudioRoute.kt",
+    "Gemini.kt",
+    "LilyMicYield.kt",
+    "LilyVoice2.kt"
+  ]
+}
