@@ -1,0 +1,58 @@
+{
+  "name": "build-site",
+  "display_name": "Cinematic Landing Page Builder",
+  "version": "1.0.0",
+  "category": "web-development",
+  "entrypoint": "SKILL.md",
+  "runtime_requirements": {
+    "filesystem": [
+      "read",
+      "write"
+    ],
+    "terminal": [
+      "run"
+    ],
+    "browser": [
+      "open"
+    ],
+    "optional": [
+      "task_tracker",
+      "browser_inspection"
+    ]
+  },
+  "default_stack": {
+    "react": "19",
+    "vite": "latest-compatible",
+    "tailwindcss": "3.4.17",
+    "gsap": "3",
+    "icons": "lucide-react"
+  },
+  "permissions": {
+    "read_project_files": "when user selects an existing project",
+    "write_project_files": "required to create or edit a site",
+    "run_build_commands": "required; disclose commands and failures",
+    "open_local_browser": "only if browser capability exists",
+    "publish_or_deploy": "explicit_user_approval_required",
+    "delete_or_overwrite_existing_project": "explicit_user_approval_required",
+    "access_secrets": "prohibited_in_frontend_source"
+  },
+  "triggers": [
+    "build a site",
+    "build a website",
+    "landing page",
+    "marketing site",
+    "product page",
+    "waitlist page",
+    "launch page",
+    "brand website",
+    "React",
+    "Vite",
+    "GSAP"
+  ],
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "config.json",
+    "LILY_INTEGRATION.md"
+  ]
+}
