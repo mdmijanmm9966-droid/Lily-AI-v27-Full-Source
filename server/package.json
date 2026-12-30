@@ -1,0 +1,10 @@
+{
+  "name": "lily-friend-circle-signaling",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Authenticated WebSocket signaling server for Lily AI WebRTC voice calls and rooms",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "ws": "^8.18.0" }
+}
