@@ -69,7 +69,7 @@ class BackgroundSearchWorker(
                 append(historyContext)
                 append("\n")
             }
-            append("প্রশ্ন: "$query"। মাত্র ১-২ লাইনে খুব সংক্ষেপে ও সহজ বাংলায় উত্তর দাও। কোনো * বা # চিহ্ন দিবে না।")
+            append("প্রশ্ন: \"$query\"। মাত্র ১-২ লাইনে খুব সংক্ষেপে ও সহজ বাংলায় উত্তর দাও। কোনো * বা # চিহ্ন দিবে না।")
         }
 
         val body = JSONObject().apply {
