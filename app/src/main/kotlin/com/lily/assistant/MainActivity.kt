@@ -830,6 +830,68 @@ fun SettingsScreen(goMoods: () -> Unit, goAdmin: () -> Unit, goPanel: (String) -
                     OutlinedTextField(elevenVoiceId, { elevenVoiceId = it }, label = { Text("ElevenLabs Voice ID") },
                         singleLine = true, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
                     Text("API key ও Voice ID শুধু ফোনের app preferences-এ থাকবে; source ZIP-এ নয়। অডিও তৈরি হলে share sheet খুলবে, পাঠানোর অ্যাপ তুমি নিজে বেছে নেবে।", color = Muted, fontSize = 12.sp)
+                    Spacer(Modifier.height(10.dp))
+                    var elevenStatus by remember { mutableStateOf("") }
+                    var elevenVoices by remember { mutableStateOf(listOf<com.lily.ai.voice.ElevenVoice>()) }
+                    var showVoiceList by remember { mutableStateOf(false) }
+                    val elevenScope = rememberCoroutineScope()
+
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(
+                            onClick = {
+                                elevenStatus = "চেক করা হচ্ছে..."
+                                elevenScope.launch {
+                                    val res = com.lily.ai.api.ElevenLabsKeyChecker.checkApiKey(elevenKey)
+                                    elevenStatus = res.message
+                                }
+                            },
+                            modifier = Modifier.weight(1f)
+                        ) { Text("API চেক", fontSize = 12.sp) }
+
+                        Button(
+                            onClick = {
+                                elevenStatus = "ভয়েস লিস্ট লোড হচ্ছে..."
+                                elevenScope.launch {
+                                    val picker = com.lily.ai.voice.ElevenLabsVoicePicker(ctx)
+                                    val (ok, list) = picker.fetchAllVoices(elevenKey)
+                                    if (ok && list.isNotEmpty()) {
+                                        elevenVoices = list
+                                        showVoiceList = true
+                                        elevenStatus = "মোট ${list.size} টি ভয়েস পাওয়া গেছে। নিচে থেকে ট্যাপ করে বেছে নিন:"
+                                    } else {
+                                        elevenStatus = "ভয়েস আনা যায়নি। API Key চেক করুন।"
+                                    }
+                                }
+                            },
+                            modifier = Modifier.weight(1f)
+                        ) { Text("ভয়েস বাছুন", fontSize = 12.sp) }
+                    }
+
+                    if (elevenStatus.isNotEmpty()) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(elevenStatus, fontSize = 12.sp)
+                    }
+
+                    if (showVoiceList && elevenVoices.isNotEmpty()) {
+                        Spacer(Modifier.height(8.dp))
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            elevenVoices.take(25).forEach { v ->
+                                OutlinedButton(
+                                    onClick = {
+                                        elevenVoiceId = v.voiceId
+                                        Prefs.put(ctx, "elevenlabs_voice_id", v.voiceId)
+                                        com.lily.ai.voice.ElevenLabsVoicePicker(ctx).saveSelectedVoice(v)
+                                        elevenStatus = "সিলেক্ট হয়েছে: ${v.name} (${v.gender})"
+                                        showVoiceList = false
+                                    },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text("${v.name} — ${v.gender}", fontSize = 12.sp)
+                                }
+                            }
+                        }
+                    }
+
                 }
                 if (list.isNotEmpty()) Text(list, color = Muted, fontSize = 12.sp)
                 Button(onClick = { save() }, modifier = Modifier.fillMaxWidth()) { Text("Save") }
