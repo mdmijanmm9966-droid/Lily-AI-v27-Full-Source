@@ -65,11 +65,9 @@ class BackgroundSearchWorker(
         val prompt = buildString {
             append("তুমি লিলি। ")
             if (historyContext.isNotBlank()) {
-                append("গত ৭ দিনের কিছু কথাবার্তা:
-")
+                append("গত ৭ দিনের কিছু কথাবার্তা:\n")
                 append(historyContext)
-                append("
-")
+                append("\n")
             }
             append("প্রশ্ন: "$query"। মাত্র ১-২ লাইনে খুব সংক্ষেপে ও সহজ বাংলায় উত্তর দাও। কোনো * বা # চিহ্ন দিবে না।")
         }

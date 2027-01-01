@@ -41,8 +41,7 @@ class LilySevenDayMemory(context: Context) {
     fun getContextSummary(limit: Int = 10): String {
         val recent = getRecentMessages(limit)
         if (recent.isEmpty()) return ""
-        return recent.joinToString("
-") { entry ->
+        return recent.joinToString("\n") { entry ->
             val speaker = if (entry.role == "user") "মিজান" else "লিলি"
             "$speaker: ${entry.message}"
         }
