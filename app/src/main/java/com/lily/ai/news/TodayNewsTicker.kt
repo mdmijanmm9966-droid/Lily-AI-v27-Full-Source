@@ -12,28 +12,19 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /**
- * অ্যাপের উপরে দেখানোর জন্য আজকের নিউজ হেডলাইন।
- * প্রতি ১০ মিনিট পরপর অটোমেটিক নতুন হেডলাইন আনবে এবং লিলিকে দিয়ে পড়ে শোনাবে।
+ * প্রতিদিন প্রতি ১০ মিনিট পরপর ক্যাশ ছাড়া একদম তাজা বাংলা নিউজ নিয়ে আসবে।
  */
 class TodayNewsTicker(
     private val onHeadlineUpdated: (String) -> Unit
 ) {
     private val handler = Handler(Looper.getMainLooper())
     private val intervalMs = 10 * 60 * 1000L // ১০ মিনিট
-    private var headlines = listOf<String>()
-    private var currentIndex = 0
     private var isRunning = false
 
     private val tickerRunnable = object : Runnable {
         override fun run() {
             if (!isRunning) return
-            if (headlines.isNotEmpty()) {
-                val headline = headlines[currentIndex % headlines.size]
-                currentIndex++
-                onHeadlineUpdated(headline)
-            } else {
-                fetchLatestBanglaNews()
-            }
+            fetchFreshBanglaNews()
             handler.postDelayed(this, intervalMs)
         }
     }
@@ -41,7 +32,7 @@ class TodayNewsTicker(
     fun start() {
         if (isRunning) return
         isRunning = true
-        fetchLatestBanglaNews()
+        fetchFreshBanglaNews()
         handler.postDelayed(tickerRunnable, intervalMs)
     }
 
@@ -50,28 +41,27 @@ class TodayNewsTicker(
         handler.removeCallbacks(tickerRunnable)
     }
 
-    private fun fetchLatestBanglaNews() {
+    private fun fetchFreshBanglaNews() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                // Google News Bangladesh Bangla RSS feed (হালকা ও ফ্রি)
-                val rssUrl = "https://news.google.com/rss?hl=bn&gl=BD&ceid=BD:bn"
+                // timestamp যোগ করা হয়েছে যাতে প্রতি ১০ মিনিটে নতুন নিউজ আসে
+                val rssUrl = "https://news.google.com/rss?hl=bn&gl=BD&ceid=BD:bn&t=${System.currentTimeMillis()}"
                 val conn = URL(rssUrl).openConnection() as HttpURLConnection
+                conn.useCaches = false
+                conn.setRequestProperty("Cache-Control", "no-cache")
                 conn.connectTimeout = 8000
                 conn.readTimeout = 8000
                 val xml = conn.inputStream.bufferedReader().readText()
                 conn.disconnect()
 
-                val parsed = parseRssTitles(xml).take(10)
+                val parsed = parseRssTitles(xml).take(5)
                 if (parsed.isNotEmpty()) {
-                    headlines = parsed
-                    currentIndex = 0
-                    val first = headlines[0]
-                    currentIndex++
-                    handler.post { onHeadlineUpdated(first) }
+                    val headline = parsed.first()
+                    handler.post { onHeadlineUpdated(headline) }
                 }
             } catch (_: Exception) {
                 handler.post {
-                    onHeadlineUpdated("নেটওয়ার্ক দুর্বল থাকায় আজকের খবর লোড করা যায়নি।")
+                    onHeadlineUpdated("নেটওয়ার্ক দুর্বল থাকায় নতুন খবর লোড করা যায়নি।")
                 }
             }
         }
