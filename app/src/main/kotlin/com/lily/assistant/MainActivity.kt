@@ -390,7 +390,7 @@ fun HomeScreen(begin: () -> Unit, goChat: () -> Unit) {
             }
         }
         Box(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color.White)
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color(0x55000000))
                 .clickable {
                     val askNews = "আজকের পুরা খবর শোনাও — বাংলাদেশের রাজনৈতিক খবর আর AI মডেলের খবর বিস্তারিত বলো। " +
                         "এই হেডলাইনগুলো থেকে শুরু করো: " +
@@ -402,13 +402,13 @@ fun HomeScreen(begin: () -> Unit, goChat: () -> Unit) {
                 }.padding(16.dp)
         ) {
             Column {
-                Text("📰 আজকের খবর  " + (newsItem?.topic ?: ""), color = Color(0xFF12304D),
+                Text("📰 আজকের খবর  " + (newsItem?.topic ?: ""), color = Color.White,
                     fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                if (newsList.isEmpty()) Text("খবর লোড হচ্ছে...", color = Color(0xFF12304D), fontSize = 15.sp)
+                if (newsList.isEmpty()) Text("খবর লোড হচ্ছে...", color = Color.White, fontSize = 15.sp)
                 newsList.forEach { n ->
                     var taps by remember(n.title) { mutableStateOf(0) }
                     var lastT by remember(n.title) { mutableStateOf(0L) }
-                    Text("• [${n.topic}] ${n.title}", color = Color(0xFF12304D), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 2,
+                    Text("• [${n.topic}] ${n.title}", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 2,
                         modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp).clickable {
                             val now = System.currentTimeMillis()
                             taps = if (now - lastT < 600) taps + 1 else 1; lastT = now
