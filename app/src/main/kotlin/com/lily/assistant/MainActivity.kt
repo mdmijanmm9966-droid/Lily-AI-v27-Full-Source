@@ -832,7 +832,7 @@ fun SettingsScreen(goMoods: () -> Unit, goAdmin: () -> Unit, goPanel: (String) -
                     Text("API key ও Voice ID শুধু ফোনের app preferences-এ থাকবে; source ZIP-এ নয়। অডিও তৈরি হলে share sheet খুলবে, পাঠানোর অ্যাপ তুমি নিজে বেছে নেবে।", color = Muted, fontSize = 12.sp)
                     Spacer(Modifier.height(10.dp))
                     var elevenStatus by remember { mutableStateOf("") }
-                    var elevenVoices by remember { mutableStateOf(listOf<com.lily.ai.voice.ElevenVoice>()) }
+                    var elevenVoices by remember { mutableStateOf(listOf<com.lily.ai.voice.com.lily.ai.voice.ElevenLabsVoiceItem>()) }
                     var showVoiceList by remember { mutableStateOf(false) }
                     val elevenScope = rememberCoroutineScope()
 
@@ -853,7 +853,7 @@ fun SettingsScreen(goMoods: () -> Unit, goAdmin: () -> Unit, goPanel: (String) -
                                 elevenStatus = "ভয়েস লিস্ট লোড হচ্ছে..."
                                 elevenScope.launch {
                                     val picker = com.lily.ai.voice.ElevenLabsVoicePicker(ctx)
-                                    val (ok, list) = picker.fetchAllVoices(elevenKey)
+                                    val (ok, list) = picker.fetchBanglaVoices(elevenKey)
                                     if (ok && list.isNotEmpty()) {
                                         elevenVoices = list
                                         showVoiceList = true
