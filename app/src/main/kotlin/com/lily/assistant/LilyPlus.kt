@@ -50,7 +50,9 @@ fun lilyNotifyDone(ctx: Context, title: String, body: String) {
         tts = android.speech.tts.TextToSpeech(ctx.applicationContext) { st ->
             if (st == android.speech.tts.TextToSpeech.SUCCESS) {
                 tts?.language = java.util.Locale("bn", "BD")
-                tts?.speak("$title। $body", android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "lily_done")
+                val eKey = Prefs.get(ctx, "elevenlabs_api_key")
+                val eVoice = Prefs.get(ctx, "elevenlabs_voice_id")
+                com.lily.ai.voice.LilyElevenLabsSpeaker.speak(ctx, "$title। $body", eKey, eVoice)
             }
         }
     } catch (_: Exception) {}

@@ -78,7 +78,10 @@ class LilyAlarmReceiver : BroadcastReceiver() {
         tts = TextToSpeech(context.applicationContext) { status ->
             if (status == TextToSpeech.SUCCESS) {
                 tts?.language = Locale("bn", "BD")
-                tts?.speak(message, TextToSpeech.QUEUE_FLUSH, null, "lily_alarm_tts")
+                val prefs = context.getSharedPreferences("lily_prefs", android.content.Context.MODE_PRIVATE)
+                val eKey = prefs.getString("elevenlabs_api_key", "") ?: ""
+                val eVoice = prefs.getString("elevenlabs_voice_id", "") ?: ""
+                com.lily.ai.voice.LilyElevenLabsSpeaker.speak(context, message, eKey, eVoice)
             }
         }
     }
