@@ -876,17 +876,40 @@ fun SettingsScreen(goMoods: () -> Unit, goAdmin: () -> Unit, goPanel: (String) -
                         Spacer(Modifier.height(8.dp))
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             elevenVoices.take(25).forEach { v ->
-                                OutlinedButton(
-                                    onClick = {
-                                        elevenVoiceId = v.voiceId
-                                        Prefs.put(ctx, "elevenlabs_voice_id", v.voiceId)
-                                        com.lily.ai.voice.ElevenLabsVoicePicker(ctx).saveSelectedVoice(v)
-                                        elevenStatus = "সিলেক্ট হয়েছে: ${v.name} (${v.gender})"
-                                        showVoiceList = false
-                                    },
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Text("${v.name} — ${v.gender}", fontSize = 12.sp)
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    OutlinedButton(
+                                        onClick = {
+                                            if (v.previewUrl.isNotBlank()) {
+                                                try {
+                                                    val mp = android.media.MediaPlayer()
+                                                    mp.setDataSource(v.previewUrl)
+                                                    mp.setOnPreparedListener { it.start() }
+                                                    mp.setOnCompletionListener { it.release() }
+                                                    mp.prepareAsync()
+                                                    elevenStatus = "শোনানো হচ্ছে: ${v.name}..."
+                                                } catch (e: Exception) {
+                                                    elevenStatus = "চালানো যায়নি: ${e.localizedMessage}"
+                                                }
+                                            } else {
+                                                elevenStatus = "এই ভয়েসের প্রিভিউ নেই।"
+                                            }
+                                        },
+                                        modifier = Modifier.weight(0.35f)
+                                    ) {
+                                        Text("▶ শুনুন", fontSize = 11.sp)
+                                    }
+                                    Button(
+                                        onClick = {
+                                            elevenVoiceId = v.voiceId
+                                            Prefs.put(ctx, "elevenlabs_voice_id", v.voiceId)
+                                            com.lily.ai.voice.ElevenLabsVoicePicker(ctx).saveSelectedVoice(v)
+                                            elevenStatus = "সিলেক্ট হয়েছে: ${v.name} (${v.gender})"
+                                            showVoiceList = false
+                                        },
+                                        modifier = Modifier.weight(0.65f)
+                                    ) {
+                                        Text("${v.name} (${v.gender})", fontSize = 11.sp)
+                                    }
                                 }
                             }
                         }
